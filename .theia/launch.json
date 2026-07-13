@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "example",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "example",
+                "resourceId": "/example"
+            }
+        },
+        {
+            "name": "example (1)",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "example",
+                "resourceId": "/example/__ccs_2_generatedBinaries"
+            }
+        }
+    ]
+}
