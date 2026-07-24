@@ -93,6 +93,26 @@ bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 
 
 
+/* Defines for UART_Blue */
+#define UART_Blue_INST                                                     UART0
+#define UART_Blue_INST_FREQUENCY                                        40000000
+#define UART_Blue_INST_IRQHandler                               UART0_IRQHandler
+#define UART_Blue_INST_INT_IRQN                                   UART0_INT_IRQn
+#define GPIO_UART_Blue_RX_PORT                                             GPIOA
+#define GPIO_UART_Blue_TX_PORT                                             GPIOA
+#define GPIO_UART_Blue_RX_PIN                                     DL_GPIO_PIN_11
+#define GPIO_UART_Blue_TX_PIN                                     DL_GPIO_PIN_10
+#define GPIO_UART_Blue_IOMUX_RX                                  (IOMUX_PINCM22)
+#define GPIO_UART_Blue_IOMUX_TX                                  (IOMUX_PINCM21)
+#define GPIO_UART_Blue_IOMUX_RX_FUNC                   IOMUX_PINCM22_PF_UART0_RX
+#define GPIO_UART_Blue_IOMUX_TX_FUNC                   IOMUX_PINCM21_PF_UART0_TX
+#define UART_Blue_BAUD_RATE                                               (9600)
+#define UART_Blue_IBRD_40_MHZ_9600_BAUD                                    (260)
+#define UART_Blue_FBRD_40_MHZ_9600_BAUD                                     (27)
+
+
+
+
 
 /* Port definition for Pin Group GPIO_Keys */
 #define GPIO_Keys_PORT                                                   (GPIOB)
@@ -106,6 +126,47 @@ bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 /* Defines for User_LED: GPIOB.22 with pinCMx 50 on package pin 21 */
 #define GPIO_LEDS_User_LED_PIN                                  (DL_GPIO_PIN_22)
 #define GPIO_LEDS_User_LED_IOMUX                                 (IOMUX_PINCM50)
+/* Defines for Trace_1: GPIOA.3 with pinCMx 8 on package pin 43 */
+#define GPIO_Trace_Trace_1_PORT                                          (GPIOA)
+#define GPIO_Trace_Trace_1_PIN                                   (DL_GPIO_PIN_3)
+#define GPIO_Trace_Trace_1_IOMUX                                  (IOMUX_PINCM8)
+/* Defines for Trace_2: GPIOA.4 with pinCMx 9 on package pin 44 */
+#define GPIO_Trace_Trace_2_PORT                                          (GPIOA)
+#define GPIO_Trace_Trace_2_PIN                                   (DL_GPIO_PIN_4)
+#define GPIO_Trace_Trace_2_IOMUX                                  (IOMUX_PINCM9)
+/* Defines for Trace_3: GPIOA.5 with pinCMx 10 on package pin 45 */
+#define GPIO_Trace_Trace_3_PORT                                          (GPIOA)
+#define GPIO_Trace_Trace_3_PIN                                   (DL_GPIO_PIN_5)
+#define GPIO_Trace_Trace_3_IOMUX                                 (IOMUX_PINCM10)
+/* Defines for Trace_4: GPIOA.6 with pinCMx 11 on package pin 46 */
+#define GPIO_Trace_Trace_4_PORT                                          (GPIOA)
+#define GPIO_Trace_Trace_4_PIN                                   (DL_GPIO_PIN_6)
+#define GPIO_Trace_Trace_4_IOMUX                                 (IOMUX_PINCM11)
+/* Defines for Trace_5: GPIOA.7 with pinCMx 14 on package pin 49 */
+#define GPIO_Trace_Trace_5_PORT                                          (GPIOA)
+#define GPIO_Trace_Trace_5_PIN                                   (DL_GPIO_PIN_7)
+#define GPIO_Trace_Trace_5_IOMUX                                 (IOMUX_PINCM14)
+/* Defines for Trace_6: GPIOA.8 with pinCMx 19 on package pin 54 */
+#define GPIO_Trace_Trace_6_PORT                                          (GPIOA)
+#define GPIO_Trace_Trace_6_PIN                                   (DL_GPIO_PIN_8)
+#define GPIO_Trace_Trace_6_IOMUX                                 (IOMUX_PINCM19)
+/* Defines for Trace_7: GPIOA.9 with pinCMx 20 on package pin 55 */
+#define GPIO_Trace_Trace_7_PORT                                          (GPIOA)
+#define GPIO_Trace_Trace_7_PIN                                   (DL_GPIO_PIN_9)
+#define GPIO_Trace_Trace_7_IOMUX                                 (IOMUX_PINCM20)
+/* Defines for Trace_8: GPIOB.10 with pinCMx 27 on package pin 62 */
+#define GPIO_Trace_Trace_8_PORT                                          (GPIOB)
+#define GPIO_Trace_Trace_8_PIN                                  (DL_GPIO_PIN_10)
+#define GPIO_Trace_Trace_8_IOMUX                                 (IOMUX_PINCM27)
+/* Port definition for Pin Group GPIO_OLED */
+#define GPIO_OLED_PORT                                                   (GPIOB)
+
+/* Defines for OLED_SCL: GPIOB.9 with pinCMx 26 on package pin 61 */
+#define GPIO_OLED_OLED_SCL_PIN                                   (DL_GPIO_PIN_9)
+#define GPIO_OLED_OLED_SCL_IOMUX                                 (IOMUX_PINCM26)
+/* Defines for OLED_SDA: GPIOB.8 with pinCMx 25 on package pin 60 */
+#define GPIO_OLED_OLED_SDA_PIN                                   (DL_GPIO_PIN_8)
+#define GPIO_OLED_OLED_SDA_IOMUX                                 (IOMUX_PINCM25)
 
 
 /* clang-format on */
@@ -117,6 +178,7 @@ void SYSCFG_DL_SYSCTL_init(void);
 
 bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 void SYSCFG_DL_TIMER_0_init(void);
+void SYSCFG_DL_UART_Blue_init(void);
 
 
 bool SYSCFG_DL_saveConfiguration(void);

@@ -1,3 +1,33 @@
+/**
+  * @brief  SoftTimer 软件定时器使用方法
+  * 
+  * 1. 定义定时器变量（全局或静态）：
+  *    SoftTimer_t Timer;
+  * 
+  * 2. 初始化定时器（指定模式和定时时间，单位ms）：
+  *    SoftTimer_Init(&Timer, SOFTTIMER_MODE_PERIODIC, 100);  // 周期模式，100ms
+  *    SoftTimer_Init(&Timer, SOFTTIMER_MODE_SINGLE, 500);    // 单次模式，500ms
+  * 
+  * 3. 启动定时器：
+  *    SoftTimer_Start(&Timer);
+  * 
+  * 4. 在主循环中检查定时器是否超时：
+  *    while(1) {
+  *        if (SoftTimer_Trigger(&Timer)) {
+  *            // 定时器超时处理逻辑
+  *        }
+  *    }
+  * 
+  * 5. 在定时器中断或周期任务中更新定时器（必须定期调用，通常1ms一次）：
+  *    void TIMER_IRQHandler(void) {
+  *        SoftTimer_Update(&Timer);
+  *    }
+  * 
+  * 其他API：
+  *    SoftTimer_Stop(&Timer);    // 停止定时器
+  *    SoftTimer_Reset(&Timer);   // 复位定时器（重新加载计数值）
+  */
+
 #include "SoftTimer.h"
 #include <stddef.h>
 

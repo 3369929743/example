@@ -1,3 +1,11 @@
+# ====================================================================
+# 📌 【init_project.py 手动修改汇总表 (****)】
+# 当升级软件时，此脚本仅需在 Section 4 手动修改 3 处基础头文件路径：
+# 1. "C:/ti/mspm0_sdk_2_10_00_04/source" -> 升级 SDK 时修改版本号
+# 2. "C:/ti/mspm0_sdk_2_10_00_04/source/third_party/CMSIS/Core/Include" -> 升级 SDK 时修改版本号
+# 3. "D:/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/include" -> 升级编译器时修改版本号
+# ====================================================================
+
 import os
 import glob
 import re
@@ -19,12 +27,14 @@ if not os.path.exists("main.c") and not os.path.exists(".vscode"):
 print("===== 开始智能配置工程 =====")
 
 # 1. 自动检测编译输出目录是 Debug 还是 Release
+# ----- [自动识别] 自动检测并刷新任务中的 Debug 或 Release 编译目录
 build_dir = "Debug"
 if os.path.exists("Release") and not os.path.exists("Debug"):
     build_dir = "Release"
 print(f"  [✓] 编译输出目录检测为: {build_dir}")
 
 # 2. 自动扫描当前工程的物理文件名
+# ----- [自动识别] 自动扫描工程特有文件名 (.syscfg / .ccxml / .out)
 syscfg_files = glob.glob("*.syscfg")
 syscfg_name = syscfg_files[0] if syscfg_files else None
 
@@ -113,10 +123,11 @@ if os.path.exists(properties_path):
     define_macro = f"__{mcu_name}__"
 
     # 头文件基础路径
+    # **** [手动修改] 以下 3 个路径，当你在电脑上升级了 SDK 或编译器时，需手动在此修改版本号
     base_includes = [
-        "C:/ti/mspm0_sdk_2_10_00_04/source",
-        "C:/ti/mspm0_sdk_2_10_00_04/source/third_party/CMSIS/Core/Include",
-        "D:/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/include"
+        "C:/ti/mspm0_sdk_2_10_00_04/source",                             # **** [手动修改] 升级 SDK 需修改此处
+        "C:/ti/mspm0_sdk_2_10_00_04/source/third_party/CMSIS/Core/Include", # **** [手动修改] 升级 SDK 需修改此处
+        "D:/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/include"     # **** [手动修改] 升级编译器需修改此处
     ]
     
     # 默认包含编译输出路径 (SysConfig 生成的头文件在这里)

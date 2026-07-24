@@ -33,23 +33,28 @@
 #include "ti_msp_dl_config.h"
 #include "Key.h"
 #include "DO_Device.h"
+#include "Serial.h"
+#include "OLED.h"
+#include "math.h"
+#include "SoftTimer.h"
+#include "Blue.h"
 
 Key_t key_User;
 DO_Device_t LED_User;
 uint8_t i;
-uint8_t j;
+SoftTimer_t Timer;
+uint8_t Blue_Data[33];
+volatile uint8_t Blue_RxFlag = 0;
+volatile uint16_t Blue_RxLen = 0;
+
 
 void Key_Event_Handler(Key_t *Key, Key_Event_e Event){
     switch (Event) {
         case KEY_EVENT_ONCE_PRESS:
-            DO_Device_ON(&LED_User);
-            j ++;
             break;
         case KEY_EVENT_DOUBLE_PRESS:
-            DO_Device_OFF(&LED_User);
             break;
         case KEY_EVENT_LONG_PRESS:
-            DO_Device_BLINK(&LED_User, 100, 100, 5);
             break;
         case KEY_EVENT_LONG_PRESS_REPEAT:
             break;
@@ -58,36 +63,40 @@ void Key_Event_Handler(Key_t *Key, Key_Event_e Event){
     }
 }
 
-void LED_Write_Pin(uint8_t Level){
-    if(Level)
-    {
-        DL_GPIO_setPins(GPIO_LEDS_PORT, GPIO_LEDS_User_LED_PIN);
-    }
-    else
-    {
-        DL_GPIO_clearPins(GPIO_LEDS_PORT, GPIO_LEDS_User_LED_PIN);
-    }
-}
-
 int main(void)
 {
     SYSCFG_DL_init();
+    OLED_Init();
     Key_Init(&key_User, KEY_LEVEL_LOW);
     Key_SetEventCallback(&key_User, Key_Event_Handler);
-    DO_Device_Init(&LED_User, DO_LEVEL_LOW, LED_Write_Pin);
     NVIC_EnableIRQ(TIMER_0_INST_INT_IRQN);
-    
+    OLED_ShowString(1, 1, "Hello World!");
+    Blue_Init();
+    SoftTimer_Init(&Timer, SOFTTIMER_MODE_PERIODIC, 100);
+    SoftTimer_Start(&Timer);
+
     while (1) {
         Key_Trigger_Event(&key_User);
+        
+        if(SoftTimer_Trigger(&Timer)){
+            uint16_t rxLen = Blue_Receive_RawData(Blue_Data, sizeof(Blue_Data));
+            if(rxLen > 0){
+                DO_Device_ON(&LED_User);
+                uint16_t j;
+                for(j = 0; j < rxLen; j++){
+                    OLED_ShowHexNum(2, 1 + j * 3, Blue_Data[j], 2);
+                }
+            }
+        }
     }
 }
 
 void TIMER_0_INST_IRQHandler(void){
     switch (DL_Timer_getPendingInterrupt(TIMER_0_INST)) {
         case DL_TIMER_IIDX_ZERO:
-            i++;
             Key_Tick(&key_User, !! DL_GPIO_readPins(GPIO_Keys_PORT, GPIO_Keys_User_Key_PIN));
             DO_Device_Tick(&LED_User);
+            SoftTimer_Update(&Timer);
             break;
         default:
             break;

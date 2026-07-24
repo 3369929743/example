@@ -1,4 +1,8 @@
 eclipse.preferences.version=1
+encoding//Debug/APP/Src/subdir_rules.mk=UTF-8
+encoding//Debug/APP/Src/subdir_vars.mk=UTF-8
+encoding//Debug/BSP/Src/subdir_rules.mk=UTF-8
+encoding//Debug/BSP/Src/subdir_vars.mk=UTF-8
 encoding//Debug/Device/Src/subdir_rules.mk=UTF-8
 encoding//Debug/Device/Src/subdir_vars.mk=UTF-8
 encoding//Debug/Utils/Src/subdir_rules.mk=UTF-8

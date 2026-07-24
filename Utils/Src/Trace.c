@@ -184,20 +184,19 @@ static int16_t Trace_HandleLostLine(Trace_t *Trace)
  * @param  Pin_Data: 传感器引脚数据，每一位代表一个传感器的检测状态
  * @retval 当前计算得到的误差值（经过滤波处理）
  */
-int16_t Trace_Update(Trace_t *Trace, uint8_t Pin_Data)
+int16_t Trace_Update(Trace_t *Trace)
 {
     int16_t Weight_Sum = 0;
     int16_t Filtered_Error;
-    uint8_t i;
 
     if (Trace == NULL) {
         return 0;
     }
-
-    Trace->Pin_Data = Pin_Data;
-    Trace->Active_Count = 0U;
-    for (i = 0U; i < TRACE_SENSOR_NUM; ++i) {
-        if ((Pin_Data & (uint8_t)(1U << i)) != 0U) {
+    uint8_t Temp_Pin_Data = Trace->Get_Pin_Data();
+    Trace->Pin_Data = Temp_Pin_Data;
+    Trace->Active_Count = 0;
+    for (uint8_t i = 0; i < TRACE_SENSOR_NUM; ++i) {
+        if ((Temp_Pin_Data & (uint8_t)(1U << i)) != 0U) {
             Weight_Sum = (int16_t)(Weight_Sum + Trace->Config.Weight[i]);
             ++Trace->Active_Count;
         }
@@ -267,4 +266,12 @@ Trace_Status_t Trace_GetStatus(const Trace_t *Trace)
 uint8_t Trace_GetActiveCount(const Trace_t *Trace)
 {
     return (Trace == NULL) ? 0U : Trace->Active_Count;
+}
+
+void Trace_SetDataCallback(Trace_t *Trace, uint8_t (*Get_Pin_Data)(void))
+{
+    if (Trace == NULL) {
+        return;
+    }
+    Trace->Get_Pin_Data = Get_Pin_Data;
 }

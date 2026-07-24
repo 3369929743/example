@@ -8,6 +8,8 @@
                 "D:/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/include",
                 "${workspaceFolder}",
                 "${workspaceFolder}/Debug",
+                "${workspaceFolder}/APP/Inc",
+                "${workspaceFolder}/BSP/Inc",
                 "${workspaceFolder}/Device/Inc",
                 "${workspaceFolder}/Utils/Inc"
             ],

@@ -41,17 +41,21 @@ typedef struct Trace_struct {
     uint16_t Lost_Count;             /* 丢失黑线后的计数器 */
     Trace_Status_t Status;           /* 当前循迹状态 */
     uint8_t Has_Valid_Error;         /* 是否有有效误差值的标志位 */
+
+    uint8_t (*Get_Pin_Data)(void);    /* 获取传感器引脚数据的函数指针 */
 } Trace_t;
 
 
 void Trace_GetDefaultConfig(Trace_Config_t *Config);
 void Trace_Init(Trace_t *Trace, const Trace_Config_t *Config);
 void Trace_Reset(Trace_t *Trace);
-int16_t Trace_Update(Trace_t *Trace, uint8_t Pin_Data);
+int16_t Trace_Update(Trace_t *Trace);
 
 int16_t Trace_GetError(const Trace_t *Trace);
 int16_t Trace_GetRawError(const Trace_t *Trace);
 Trace_Status_t Trace_GetStatus(const Trace_t *Trace);
 uint8_t Trace_GetActiveCount(const Trace_t *Trace);
+void Trace_SetDataCallback(Trace_t *Trace, uint8_t (*Get_Pin_Data)(void));
+
 
 #endif
