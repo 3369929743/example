@@ -1,0 +1,4 @@
+interface:
+  display_name: "TI 电赛嵌入式开发"
+  short_description: "基于现有 TI MSPM0 工程架构进行可靠开发与排错"
+  default_prompt: "Use $ti-embedded-competition to implement or diagnose this TI MSPM0 competition project task."

@@ -109,6 +109,22 @@ bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 #define UART_Blue_BAUD_RATE                                               (9600)
 #define UART_Blue_IBRD_40_MHZ_9600_BAUD                                    (260)
 #define UART_Blue_FBRD_40_MHZ_9600_BAUD                                     (27)
+/* Defines for UART_K230 */
+#define UART_K230_INST                                                     UART1
+#define UART_K230_INST_FREQUENCY                                        10000000
+#define UART_K230_INST_IRQHandler                               UART1_IRQHandler
+#define UART_K230_INST_INT_IRQN                                   UART1_INT_IRQn
+#define GPIO_UART_K230_RX_PORT                                             GPIOB
+#define GPIO_UART_K230_TX_PORT                                             GPIOB
+#define GPIO_UART_K230_RX_PIN                                      DL_GPIO_PIN_5
+#define GPIO_UART_K230_TX_PIN                                      DL_GPIO_PIN_6
+#define GPIO_UART_K230_IOMUX_RX                                  (IOMUX_PINCM18)
+#define GPIO_UART_K230_IOMUX_TX                                  (IOMUX_PINCM23)
+#define GPIO_UART_K230_IOMUX_RX_FUNC                   IOMUX_PINCM18_PF_UART1_RX
+#define GPIO_UART_K230_IOMUX_TX_FUNC                   IOMUX_PINCM23_PF_UART1_TX
+#define UART_K230_BAUD_RATE                                             (115200)
+#define UART_K230_IBRD_10_MHZ_115200_BAUD                                    (5)
+#define UART_K230_FBRD_10_MHZ_115200_BAUD                                   (27)
 
 
 
@@ -179,6 +195,7 @@ void SYSCFG_DL_SYSCTL_init(void);
 bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 void SYSCFG_DL_TIMER_0_init(void);
 void SYSCFG_DL_UART_Blue_init(void);
+void SYSCFG_DL_UART_K230_init(void);
 
 
 bool SYSCFG_DL_saveConfiguration(void);

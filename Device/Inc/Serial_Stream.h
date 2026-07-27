@@ -5,9 +5,6 @@
 #include "FIFO.h"
 #include "Serial.h"
 
-typedef struct Serial_Struct Serial_t;
-typedef struct FIFO_Struct FIFO_t;
-
 typedef struct Serial_Stream_Confg_Struct{
     Serial_t *Serial;
     FIFO_t *FIFO;

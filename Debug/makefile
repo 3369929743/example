@@ -13,13 +13,15 @@ ORDERED_OBJS += \
 "./ti_msp_dl_config.o" \
 "./startup_mspm0g350x_ticlang.o" \
 "./main.o" \
-"./APP/Src/Blue.o" \
+"./APP/Src/Task_Blue.o" \
 "./BSP/Src/Delay.o" \
 "./BSP/Src/OLED.o" \
 "./BSP/Src/Serial.o" \
 "./BSP/Src/Trace_BSP.o" \
+"./Device/Src/Blue.o" \
 "./Device/Src/DO_Device.o" \
 "./Device/Src/Key.o" \
+"./Device/Src/Serial_Packet.o" \
 "./Device/Src/Serial_Stream.o" \
 "./Utils/Src/FIFO.o" \
 "./Utils/Src/PID.o" \
@@ -156,8 +158,8 @@ example.out: $(OBJS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(GEN_MISC_FILES__QUOTED)$(GEN_FILES__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" "main.o" "APP\Src\Blue.o" "BSP\Src\Delay.o" "BSP\Src\OLED.o" "BSP\Src\Serial.o" "BSP\Src\Trace_BSP.o" "Device\Src\DO_Device.o" "Device\Src\Key.o" "Device\Src\Serial_Stream.o" "Utils\Src\FIFO.o" "Utils\Src\PID.o" "Utils\Src\SoftTimer.o" "Utils\Src\Trace.o" 
-	-$(RM) "ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" "main.d" "APP\Src\Blue.d" "BSP\Src\Delay.d" "BSP\Src\OLED.d" "BSP\Src\Serial.d" "BSP\Src\Trace_BSP.d" "Device\Src\DO_Device.d" "Device\Src\Key.d" "Device\Src\Serial_Stream.d" "Utils\Src\FIFO.d" "Utils\Src\PID.d" "Utils\Src\SoftTimer.d" "Utils\Src\Trace.d" 
+	-$(RM) "ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" "main.o" "APP\Src\Task_Blue.o" "BSP\Src\Delay.o" "BSP\Src\OLED.o" "BSP\Src\Serial.o" "BSP\Src\Trace_BSP.o" "Device\Src\Blue.o" "Device\Src\DO_Device.o" "Device\Src\Key.o" "Device\Src\Serial_Packet.o" "Device\Src\Serial_Stream.o" "Utils\Src\FIFO.o" "Utils\Src\PID.o" "Utils\Src\SoftTimer.o" "Utils\Src\Trace.o" 
+	-$(RM) "ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" "main.d" "APP\Src\Task_Blue.d" "BSP\Src\Delay.d" "BSP\Src\OLED.d" "BSP\Src\Serial.d" "BSP\Src\Trace_BSP.d" "Device\Src\Blue.d" "Device\Src\DO_Device.d" "Device\Src\Key.d" "Device\Src\Serial_Packet.d" "Device\Src\Serial_Stream.d" "Utils\Src\FIFO.d" "Utils\Src\PID.d" "Utils\Src\SoftTimer.d" "Utils\Src\Trace.d" 
 	-@echo ' '
 
 .PHONY: all clean dependents

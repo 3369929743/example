@@ -1,18 +1,18 @@
 ******************************************************************************
             TI ARM Clang Linker PC v4.0.4                      
 ******************************************************************************
->> Linked Sat Jul 25 02:32:55 2026
+>> Linked Mon Jul 27 21:06:34 2026
 
 OUTPUT FILE NAME:   <example.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00001a89
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00001a1d
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00020000  00002370  0001dc90  R  X
-  SRAM                  20200000   00008000  000004c7  00007b39  RW X
+  FLASH                 00000000   00020000  000022f8  0001dd08  R  X
+  SRAM                  20200000   00008000  000004d1  00007b2f  RW X
   BCR_CONFIG            41c00000   000000ff  00000000  000000ff  R   
   BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
 
@@ -21,14 +21,14 @@ SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    00002370   00002370    r-x
+00000000    00000000    000022f8   000022f8    r-x
   00000000    00000000    000000c0   000000c0    r-- .intvecs
-  000000c0    000000c0    00001bf8   00001bf8    r-x .text
-  00001cb8    00001cb8    00000678   00000678    r-- .rodata
-  00002330    00002330    00000040   00000040    r-- .cinit
-20200000    20200000    000002c7   00000000    rw-
-  20200000    20200000    000002b4   00000000    rw- .bss
-  202002b4    202002b4    00000013   00000000    rw- .data
+  000000c0    000000c0    00001b70   00001b70    r-x .text
+  00001c30    00001c30    00000688   00000688    r-- .rodata
+  000022b8    000022b8    00000040   00000040    r-- .cinit
+20200000    20200000    000002d4   00000000    rw-
+  20200000    20200000    000002c1   00000000    rw- .bss
+  202002c4    202002c4    00000010   00000000    rw- .data
 20207e00    20207e00    00000200   00000000    rw-
   20207e00    20207e00    00000200   00000000    rw- .stack
 
@@ -41,129 +41,130 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    000000c0     
                   00000000    000000c0     startup_mspm0g350x_ticlang.o (.intvecs)
 
-.text      0    000000c0    00001bf8     
+.text      0    000000c0    00001b70     
                   000000c0    00000578     OLED.o (.text.OLED_ShowText)
                   00000638    000002a8     ti_msp_dl_config.o (.text.SYSCFG_DL_SYSCTL_SYSPLL_init)
                   000008e0    0000022c     OLED.o (.text.OLED_Clear)
                   00000b0c    00000158     OLED.o (.text.OLED_I2C_SendByte)
-                  00000c64    00000128     main.o (.text.main)
-                  00000d8c    000000fc     driverlib.a : dl_timer.o (.text.DL_Timer_initTimerMode)
-                  00000e88    000000f0     OLED.o (.text.OLED_WriteCommands)
-                  00000f78    000000dc     driverlib.a : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_configSYSPLL)
-                  00001054    000000ce     OLED.o (.text.OLED_ShowHexNum)
-                  00001122    00000002     startup_mspm0g350x_ticlang.o (.text.Default_Handler)
-                  00001124    000000b6     Key.o (.text.Key_Tick)
+                  00000c64    000000fc     driverlib.a : dl_timer.o (.text.DL_Timer_initTimerMode)
+                  00000d60    000000f0     OLED.o (.text.OLED_WriteCommands)
+                  00000e50    000000dc     driverlib.a : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_configSYSPLL)
+                  00000f2c    000000b6     Key.o (.text.Key_Tick)
+                  00000fe2    00000002     startup_mspm0g350x_ticlang.o (.text.Default_Handler)
+                  00000fe4    000000b4     main.o (.text.main)
+                  00001098    000000a8     ti_msp_dl_config.o (.text.SYSCFG_DL_SYSCTL_init)
+                  00001140    0000009a     libc.a : memcpy16.S.obj (.text:memcpy)
                   000011da    00000002     main.o (.text.Key_Event_Handler)
-                  000011dc    000000a8     ti_msp_dl_config.o (.text.SYSCFG_DL_SYSCTL_init)
-                  00001284    0000009a     libc.a : memcpy16.S.obj (.text:memcpy)
-                  0000131e    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
-                  00001320    00000098     ti_msp_dl_config.o (.text.SYSCFG_DL_UART_Blue_init)
-                  000013b8    00000098     Serial.o (.text.Serial_IRQHandler)
-                  00001450    00000084     ti_msp_dl_config.o (.text.SYSCFG_DL_GPIO_init)
-                  000014d4    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  00001550    00000074     DO_Device.o (.text.DO_Device_Tick)
-                  000015c4    0000006c     Blue.o (.text.Blue_Receive_RawData)
-                  00001630    00000062     libc.a : memset16.S.obj (.text:memset)
-                  00001692    00000002     --HOLE-- [fill = 0]
-                  00001694    0000004c     FIFO.o (.text.FIFO_Init)
-                  000016e0    00000048     driverlib.a : dl_uart.o (.text.DL_UART_init)
-                  00001728    00000044                 : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK)
-                  0000176c    00000044     Serial_Stream.o (.text.Serial_Stream_Init)
-                  000017b0    00000040     ti_msp_dl_config.o (.text.SYSCFG_DL_initPower)
-                  000017f0    00000040     Serial.o (.text.Serial_Init)
-                  00001830    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text.__aeabi_uidivmod)
-                  00001870    0000003c     Delay.o (.text.Delay_us)
-                  000018ac    0000003c     OLED.o (.text.OLED_Init)
-                  000018e8    0000003c     main.o (.text.TIMA0_IRQHandler)
-                  00001924    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
-                  00001960    00000038     Blue.o (.text.Blue_Init)
-                  00001998    00000038     ti_msp_dl_config.o (.text.SYSCFG_DL_TIMER_0_init)
-                  000019d0    00000036     OLED.o (.text.OLED_ShowString)
-                  00001a06    0000002e     FIFO.o (.text.FIFO_Exit)
-                  00001a34    0000002a     SoftTimer.o (.text.SoftTimer_Trigger)
-                  00001a5e    00000028     FIFO.o (.text.FIFO_Enter)
-                  00001a86    00000002     --HOLE-- [fill = 0]
-                  00001a88    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
-                  00001ab0    00000024     ti_msp_dl_config.o (.text.SYSCFG_DL_init)
-                  00001ad4    00000024     SoftTimer.o (.text.SoftTimer_Update)
-                  00001af8    00000020     Key.o (.text.Key_Init)
-                  00001b18    0000001c     driverlib.a : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_configFCC)
-                  00001b34    0000001c                 : dl_timer.o (.text.DL_Timer_setClockConfig)
-                  00001b50    0000001c     Key.o (.text.Key_Trigger_Event)
-                  00001b6c    0000001c     SoftTimer.o (.text.SoftTimer_Init)
-                  00001b88    0000001a     DO_Device.o (.text.DO_Device_ON)
-                  00001ba2    00000002     --HOLE-- [fill = 0]
-                  00001ba4    00000018     Serial.o (.text.Serial_Receive_IT)
-                  00001bbc    00000016     Serial_Stream.o (.text.Serial_Stream_ReadByte)
-                  00001bd2    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
-                  00001be8    00000014     Serial_Stream.o (.text.Serial_Stream_RxCallback)
-                  00001bfc    00000012     driverlib.a : dl_uart.o (.text.DL_UART_setClockConfig)
-                  00001c0e    00000012     libc.a : copy_decompress_none.c.obj (.text:decompress:none)
-                  00001c20    00000010     SoftTimer.o (.text.SoftTimer_Start)
-                  00001c30    00000010     Serial.o (.text.UART0_IRQHandler)
-                  00001c40    00000010     Serial.o (.text.UART1_IRQHandler)
-                  00001c50    00000010     Serial.o (.text.UART2_IRQHandler)
-                  00001c60    00000010     Serial.o (.text.UART3_IRQHandler)
-                  00001c70    0000000e     libclang_rt.builtins.a : aeabi_memset.S.obj (.text.__aeabi_memset)
-                  00001c7e    0000000a     driverlib.a : dl_common.o (.text.DL_Common_delayCycles)
-                  00001c88    0000000a     Serial.o (.text.Serial_SetRxCallback)
-                  00001c92    00000008     Key.o (.text.Key_SetEventCallback)
-                  00001c9a    00000002     --HOLE-- [fill = 0]
-                  00001c9c    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
-                  00001ca4    00000006     libc.a : exit.c.obj (.text:abort)
-                  00001caa    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
-                  00001cae    00000004     startup_mspm0g350x_ticlang.o (.text.Reset_Handler)
-                  00001cb2    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
-                  00001cb6    00000002     --HOLE-- [fill = 0]
+                  000011dc    00000098     ti_msp_dl_config.o (.text.SYSCFG_DL_UART_Blue_init)
+                  00001274    00000098     Serial.o (.text.Serial_IRQHandler)
+                  0000130c    00000090     ti_msp_dl_config.o (.text.SYSCFG_DL_UART_K230_init)
+                  0000139c    00000088     ti_msp_dl_config.o (.text.SYSCFG_DL_GPIO_init)
+                  00001424    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  000014a0    00000076     Serial_Packet.o (.text.Serial_Packet_Loop)
+                  00001516    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  00001518    00000074     DO_Device.o (.text.DO_Device_Tick)
+                  0000158c    00000062     libc.a : memset16.S.obj (.text:memset)
+                  000015ee    00000002     --HOLE-- [fill = 0]
+                  000015f0    0000004c     FIFO.o (.text.FIFO_Init)
+                  0000163c    00000048     driverlib.a : dl_uart.o (.text.DL_UART_init)
+                  00001684    00000048     ti_msp_dl_config.o (.text.SYSCFG_DL_initPower)
+                  000016cc    00000044     driverlib.a : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK)
+                  00001710    00000044     Serial_Stream.o (.text.Serial_Stream_Init)
+                  00001754    00000040     Serial.o (.text.Serial_Init)
+                  00001794    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text.__aeabi_uidivmod)
+                  000017d4    0000003e     Serial_Packet.o (.text.Serial_Packet_Read)
+                  00001812    0000003c     Delay.o (.text.Delay_us)
+                  0000184e    00000002     --HOLE-- [fill = 0]
+                  00001850    0000003c     OLED.o (.text.OLED_Init)
+                  0000188c    0000003c     main.o (.text.TIMA0_IRQHandler)
+                  000018c8    0000003c     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  00001904    00000038     ti_msp_dl_config.o (.text.SYSCFG_DL_TIMER_0_init)
+                  0000193c    00000036     OLED.o (.text.OLED_ShowString)
+                  00001972    0000002e     FIFO.o (.text.FIFO_Exit)
+                  000019a0    0000002a     SoftTimer.o (.text.SoftTimer_Trigger)
+                  000019ca    00000028     FIFO.o (.text.FIFO_Enter)
+                  000019f2    00000002     --HOLE-- [fill = 0]
+                  000019f4    00000028     ti_msp_dl_config.o (.text.SYSCFG_DL_init)
+                  00001a1c    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00001a44    00000024     SoftTimer.o (.text.SoftTimer_Update)
+                  00001a68    00000020     Key.o (.text.Key_Init)
+                  00001a88    00000020     Serial_Packet.o (.text.Serial_Packet_Init)
+                  00001aa8    0000001c     driverlib.a : dl_sysctl_mspm0g1x0x_g3x0x.o (.text.DL_SYSCTL_configFCC)
+                  00001ac4    0000001c                 : dl_timer.o (.text.DL_Timer_setClockConfig)
+                  00001ae0    0000001c     Key.o (.text.Key_Trigger_Event)
+                  00001afc    0000001c     SoftTimer.o (.text.SoftTimer_Init)
+                  00001b18    00000018     Serial.o (.text.Serial_Receive_IT)
+                  00001b30    00000016     Serial_Stream.o (.text.Serial_Stream_ReadByte)
+                  00001b46    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  00001b5c    00000014     Serial_Stream.o (.text.Serial_Stream_RxCallback)
+                  00001b70    00000012     driverlib.a : dl_uart.o (.text.DL_UART_setClockConfig)
+                  00001b82    00000012     libc.a : copy_decompress_none.c.obj (.text:decompress:none)
+                  00001b94    00000010     SoftTimer.o (.text.SoftTimer_Start)
+                  00001ba4    00000010     Serial.o (.text.UART0_IRQHandler)
+                  00001bb4    00000010     Serial.o (.text.UART1_IRQHandler)
+                  00001bc4    00000010     Serial.o (.text.UART2_IRQHandler)
+                  00001bd4    00000010     Serial.o (.text.UART3_IRQHandler)
+                  00001be4    0000000e     libclang_rt.builtins.a : aeabi_memset.S.obj (.text.__aeabi_memset)
+                  00001bf2    0000000a     driverlib.a : dl_common.o (.text.DL_Common_delayCycles)
+                  00001bfc    0000000a     Serial.o (.text.Serial_SetRxCallback)
+                  00001c06    00000008     Key.o (.text.Key_SetEventCallback)
+                  00001c0e    00000002     --HOLE-- [fill = 0]
+                  00001c10    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
+                  00001c18    00000006     libc.a : exit.c.obj (.text:abort)
+                  00001c1e    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  00001c22    00000004     startup_mspm0g350x_ticlang.o (.text.Reset_Handler)
+                  00001c26    00000004     Serial_Packet.o (.text.Serial_Packet_GetReadyFlag)
+                  00001c2a    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  00001c2e    00000002     --HOLE-- [fill = 0]
 
-.cinit     0    00002330    00000040     
-                  00002330    00000018     (.cinit..data.load) [load image, compression = lzss]
-                  00002348    0000000c     (__TI_handler_table)
-                  00002354    00000008     (.cinit..bss.load) [load image, compression = zero_init]
-                  0000235c    00000010     (__TI_cinit_table)
-                  0000236c    00000004     --HOLE-- [fill = 0]
+.cinit     0    000022b8    00000040     
+                  000022b8    00000016     (.cinit..data.load) [load image, compression = lzss]
+                  000022ce    00000002     --HOLE-- [fill = 0]
+                  000022d0    0000000c     (__TI_handler_table)
+                  000022dc    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  000022e4    00000010     (__TI_cinit_table)
+                  000022f4    00000004     --HOLE-- [fill = 0]
 
-.rodata    0    00001cb8    00000678     
-                  00001cb8    000005f0     OLED.o (.rodata.OLED_F8x16)
-                  000022a8    00000028     ti_msp_dl_config.o (.rodata.gSYSPLLConfig)
-                  000022d0    00000017     OLED.o (.rodata.OLED_Init.initCommands)
-                  000022e7    00000001     --HOLE-- [fill = 0]
-                  000022e8    00000014     ti_msp_dl_config.o (.rodata.gTIMER_0TimerConfig)
-                  000022fc    00000010     Serial.o (.rodata.cst16)
-                  0000230c    0000000d     main.o (.rodata.str1.15159059442110792349.1)
-                  00002319    00000001     --HOLE-- [fill = 0]
-                  0000231a    0000000a     ti_msp_dl_config.o (.rodata.gUART_BlueConfig)
-                  00002324    00000004     Serial.o (.rodata.cst4)
-                  00002328    00000003     ti_msp_dl_config.o (.rodata.gTIMER_0ClockConfig)
-                  0000232b    00000002     ti_msp_dl_config.o (.rodata.gUART_BlueClockConfig)
-                  0000232d    00000003     --HOLE-- [fill = 0]
+.rodata    0    00001c30    00000688     
+                  00001c30    000005f0     OLED.o (.rodata.OLED_F8x16)
+                  00002220    00000028     ti_msp_dl_config.o (.rodata.gSYSPLLConfig)
+                  00002248    00000017     OLED.o (.rodata.OLED_Init.initCommands)
+                  0000225f    00000001     --HOLE-- [fill = 0]
+                  00002260    00000014     ti_msp_dl_config.o (.rodata.gTIMER_0TimerConfig)
+                  00002274    00000010     Serial.o (.rodata.cst16)
+                  00002284    0000000d     main.o (.rodata.str1.15159059442110792349.1)
+                  00002291    00000001     --HOLE-- [fill = 0]
+                  00002292    0000000a     ti_msp_dl_config.o (.rodata.gUART_BlueConfig)
+                  0000229c    0000000a     ti_msp_dl_config.o (.rodata.gUART_K230Config)
+                  000022a6    00000004     Serial.o (.rodata.cst4)
+                  000022aa    00000003     ti_msp_dl_config.o (.rodata.gTIMER_0ClockConfig)
+                  000022ad    00000002     ti_msp_dl_config.o (.rodata.gUART_BlueClockConfig)
+                  000022af    00000002     ti_msp_dl_config.o (.rodata.gUART_K230ClockConfig)
+                  000022b1    00000007     --HOLE-- [fill = 0]
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
 
 .binit     0    00000000    00000000     
 
-.bss       0    20200000    000002b4     UNINITIALIZED
+.bss       0    20200000    000002c1     UNINITIALIZED
                   20200000    000000bc     (.common:gTIMER_0Backup)
-                  202000bc    0000009c     Blue.o (.bss.Serial_Blue)
-                  20200158    00000080     Blue.o (.bss.Blue_FIFO_Buff)
+                  202000bc    0000009c     (.common:Serial_Test)
+                  20200158    00000080     (.common:Test_FIFO_Buff)
                   202001d8    00000040     OLED.o (.bss.OLED_CharCache)
-                  20200218    00000021     (.common:Blue_Data)
-                  20200239    00000001     Blue.o (.bss.Blue_Packet_Ready)
-                  2020023a    00000001     OLED.o (.bss.OLED_CacheValid)
-                  2020023b    00000001     --HOLE--
-                  2020023c    00000020     Blue.o (.bss.Blue_Packet_Buff)
-                  2020025c    00000014     (.common:key_User)
-                  20200270    00000010     Serial.o (.bss.Serial_Instance)
-                  20200280    00000010     (.common:LED_User)
-                  20200290    0000000c     Blue.o (.bss.FIFO_Blue)
-                  2020029c    0000000c     Blue.o (.bss.Serial_Stream_Blue)
-                  202002a8    0000000c     (.common:Timer)
+                  20200218    00000020     (.common:Test_Packet_Buff)
+                  20200238    00000020     (.common:Test_User_Buff)
+                  20200258    00000014     (.common:key_User)
+                  2020026c    00000010     Serial.o (.bss.Serial_Instance)
+                  2020027c    00000010     (.common:LED_User)
+                  2020028c    00000010     (.common:Serial_Packet_Test)
+                  2020029c    0000000c     (.common:FIFO_Test)
+                  202002a8    0000000c     (.common:Serial_Stream_Test)
+                  202002b4    0000000c     (.common:Timer)
+                  202002c0    00000001     OLED.o (.bss.OLED_CacheValid)
 
-.data      0    202002b4    00000013     UNINITIALIZED
-                  202002b4    00000010     Blue.o (.data.Serial_Stream_Blue_Confg)
-                  202002c4    00000002     Blue.o (.data.Blue_Packet_Length)
-                  202002c6    00000001     Blue.o (.data.Blue_Parse_Status)
+.data      0    202002c4    00000010     UNINITIALIZED
+                  202002c4    00000010     main.o (.data.Serial_Stream_Confg_Test)
 
 .stack     0    20207e00    00000200     UNINITIALIZED
                   20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
@@ -180,30 +181,26 @@ MODULE SUMMARY
        Module                         code   ro data   rw data
        ------                         ----   -------   -------
     .\
-       ti_msp_dl_config.o             1288   75        188    
-       main.o                         358    13        81     
+       ti_msp_dl_config.o             1448   87        188    
+       main.o                         242    13        452    
        startup_mspm0g350x_ticlang.o   6      192       0      
     +--+------------------------------+------+---------+---------+
-       Total:                         1652   280       269    
-                                                              
-    .\APP\Src\
-       Blue.o                         164    0         360    
-    +--+------------------------------+------+---------+---------+
-       Total:                         164    0         360    
+       Total:                         1696   292       640    
                                                               
     .\BSP\Src\
-       OLED.o                         2860   1543      65     
+       OLED.o                         2654   1543      65     
        Serial.o                       314    20        16     
        Delay.o                        60     0         0      
     +--+------------------------------+------+---------+---------+
-       Total:                         3234   1563      81     
+       Total:                         3028   1563      81     
                                                               
     .\Device\Src\
        Key.o                          250    0         0      
-       DO_Device.o                    142    0         0      
+       Serial_Packet.o                216    0         0      
+       DO_Device.o                    116    0         0      
        Serial_Stream.o                110    0         0      
     +--+------------------------------+------+---------+---------+
-       Total:                         502    0         0      
+       Total:                         692    0         0      
                                                               
     .\Utils\Src\
        FIFO.o                         162    0         0      
@@ -246,21 +243,21 @@ MODULE SUMMARY
        Total:                         88     0         0      
                                                               
        Stack:                         0      0         512    
-       Linker Generated:              0      60        0      
+       Linker Generated:              0      58        0      
     +--+------------------------------+------+---------+---------+
-       Grand Total:                   7150   1903      1222   
+       Grand Total:                   7014   1913      1233   
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 0000235c records: 2, size/record: 8, table size: 16
-	.data: load addr=00002330, load size=00000018 bytes, run addr=202002b4, run size=00000013 bytes, compression=lzss
-	.bss: load addr=00002354, load size=00000008 bytes, run addr=20200000, run size=000002b4 bytes, compression=zero_init
+__TI_cinit_table @ 000022e4 records: 2, size/record: 8, table size: 16
+	.data: load addr=000022b8, load size=00000016 bytes, run addr=202002c4, run size=00000010 bytes, compression=lzss
+	.bss: load addr=000022dc, load size=00000008 bytes, run addr=20200000, run size=000002c1 bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00002348 records: 3, size/record: 4, table size: 12
+__TI_handler_table @ 000022d0 records: 3, size/record: 4, table size: 12
 	index: 0, handler: __TI_decompress_lzss
 	index: 1, handler: __TI_decompress_none
 	index: 2, handler: __TI_zero_init
@@ -270,85 +267,93 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 address   name                                 
 -------   ----                                 
-00001123  ADC0_IRQHandler                      
-00001123  ADC1_IRQHandler                      
-00001123  AES_IRQHandler                       
-20200218  Blue_Data                            
-00001961  Blue_Init                            
-000015c5  Blue_Receive_RawData                 
-00001caa  C$$EXIT                              
-00001123  CANFD0_IRQHandler                    
-00001123  DAC0_IRQHandler                      
-00001c7f  DL_Common_delayCycles                
-00001b19  DL_SYSCTL_configFCC                  
-00000f79  DL_SYSCTL_configSYSPLL               
-00001729  DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK
-00000d8d  DL_Timer_initTimerMode               
-00001b35  DL_Timer_setClockConfig              
-000016e1  DL_UART_init                         
-00001bfd  DL_UART_setClockConfig               
-00001123  DMA_IRQHandler                       
-00001b89  DO_Device_ON                         
-00001551  DO_Device_Tick                       
-00001123  Default_Handler                      
-00001871  Delay_us                             
-00001a5f  FIFO_Enter                           
-00001a07  FIFO_Exit                            
-00001695  FIFO_Init                            
-00001123  GROUP0_IRQHandler                    
-00001123  GROUP1_IRQHandler                    
-00001cab  HOSTexit                             
-00001123  HardFault_Handler                    
-00001123  I2C0_IRQHandler                      
-00001123  I2C1_IRQHandler                      
+00000fe3  ADC0_IRQHandler                      
+00000fe3  ADC1_IRQHandler                      
+00000fe3  AES_IRQHandler                       
+00001c1e  C$$EXIT                              
+00000fe3  CANFD0_IRQHandler                    
+00000fe3  DAC0_IRQHandler                      
+00001bf3  DL_Common_delayCycles                
+00001aa9  DL_SYSCTL_configFCC                  
+00000e51  DL_SYSCTL_configSYSPLL               
+000016cd  DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK
+00000c65  DL_Timer_initTimerMode               
+00001ac5  DL_Timer_setClockConfig              
+0000163d  DL_UART_init                         
+00001b71  DL_UART_setClockConfig               
+00000fe3  DMA_IRQHandler                       
+00001519  DO_Device_Tick                       
+00000fe3  Default_Handler                      
+00001813  Delay_us                             
+000019cb  FIFO_Enter                           
+00001973  FIFO_Exit                            
+000015f1  FIFO_Init                            
+2020029c  FIFO_Test                            
+00000fe3  GROUP0_IRQHandler                    
+00000fe3  GROUP1_IRQHandler                    
+00001c1f  HOSTexit                             
+00000fe3  HardFault_Handler                    
+00000fe3  I2C0_IRQHandler                      
+00000fe3  I2C1_IRQHandler                      
 000011db  Key_Event_Handler                    
-00001af9  Key_Init                             
-00001c93  Key_SetEventCallback                 
-00001125  Key_Tick                             
-00001b51  Key_Trigger_Event                    
-20200280  LED_User                             
-00001123  NMI_Handler                          
+00001a69  Key_Init                             
+00001c07  Key_SetEventCallback                 
+00000f2d  Key_Tick                             
+00001ae1  Key_Trigger_Event                    
+2020027c  LED_User                             
+00000fe3  NMI_Handler                          
 000008e1  OLED_Clear                           
-00001cb8  OLED_F8x16                           
-000018ad  OLED_Init                            
-00001055  OLED_ShowHexNum                      
-000019d1  OLED_ShowString                      
-00001123  PendSV_Handler                       
-00001123  RTC_IRQHandler                       
-00001caf  Reset_Handler                        
-00001123  SPI0_IRQHandler                      
-00001123  SPI1_IRQHandler                      
-00001123  SVC_Handler                          
-00001451  SYSCFG_DL_GPIO_init                  
+00001c30  OLED_F8x16                           
+00001851  OLED_Init                            
+0000193d  OLED_ShowString                      
+00000fe3  PendSV_Handler                       
+00000fe3  RTC_IRQHandler                       
+00001c23  Reset_Handler                        
+00000fe3  SPI0_IRQHandler                      
+00000fe3  SPI1_IRQHandler                      
+00000fe3  SVC_Handler                          
+0000139d  SYSCFG_DL_GPIO_init                  
 00000639  SYSCFG_DL_SYSCTL_SYSPLL_init         
-000011dd  SYSCFG_DL_SYSCTL_init                
-00001999  SYSCFG_DL_TIMER_0_init               
-00001321  SYSCFG_DL_UART_Blue_init             
-00001ab1  SYSCFG_DL_init                       
-000017b1  SYSCFG_DL_initPower                  
-000013b9  Serial_IRQHandler                    
-000017f1  Serial_Init                          
-00001ba5  Serial_Receive_IT                    
-00001c89  Serial_SetRxCallback                 
-0000176d  Serial_Stream_Init                   
-00001bbd  Serial_Stream_ReadByte               
-00001b6d  SoftTimer_Init                       
-00001c21  SoftTimer_Start                      
-00001a35  SoftTimer_Trigger                    
-00001ad5  SoftTimer_Update                     
-00001123  SysTick_Handler                      
-000018e9  TIMA0_IRQHandler                     
-00001123  TIMA1_IRQHandler                     
-00001123  TIMG0_IRQHandler                     
-00001123  TIMG12_IRQHandler                    
-00001123  TIMG6_IRQHandler                     
-00001123  TIMG7_IRQHandler                     
-00001123  TIMG8_IRQHandler                     
-202002a8  Timer                                
-00001c31  UART0_IRQHandler                     
-00001c41  UART1_IRQHandler                     
-00001c51  UART2_IRQHandler                     
-00001c61  UART3_IRQHandler                     
+00001099  SYSCFG_DL_SYSCTL_init                
+00001905  SYSCFG_DL_TIMER_0_init               
+000011dd  SYSCFG_DL_UART_Blue_init             
+0000130d  SYSCFG_DL_UART_K230_init             
+000019f5  SYSCFG_DL_init                       
+00001685  SYSCFG_DL_initPower                  
+00001275  Serial_IRQHandler                    
+00001755  Serial_Init                          
+00001c27  Serial_Packet_GetReadyFlag           
+00001a89  Serial_Packet_Init                   
+000014a1  Serial_Packet_Loop                   
+000017d5  Serial_Packet_Read                   
+2020028c  Serial_Packet_Test                   
+00001b19  Serial_Receive_IT                    
+00001bfd  Serial_SetRxCallback                 
+202002c4  Serial_Stream_Confg_Test             
+00001711  Serial_Stream_Init                   
+00001b31  Serial_Stream_ReadByte               
+202002a8  Serial_Stream_Test                   
+202000bc  Serial_Test                          
+00001afd  SoftTimer_Init                       
+00001b95  SoftTimer_Start                      
+000019a1  SoftTimer_Trigger                    
+00001a45  SoftTimer_Update                     
+00000fe3  SysTick_Handler                      
+0000188d  TIMA0_IRQHandler                     
+00000fe3  TIMA1_IRQHandler                     
+00000fe3  TIMG0_IRQHandler                     
+00000fe3  TIMG12_IRQHandler                    
+00000fe3  TIMG6_IRQHandler                     
+00000fe3  TIMG7_IRQHandler                     
+00000fe3  TIMG8_IRQHandler                     
+20200158  Test_FIFO_Buff                       
+20200218  Test_Packet_Buff                     
+20200238  Test_User_Buff                       
+202002b4  Timer                                
+00001ba5  UART0_IRQHandler                     
+00001bb5  UART1_IRQHandler                     
+00001bc5  UART2_IRQHandler                     
+00001bd5  UART3_IRQHandler                     
 20208000  __STACK_END                          
 00000200  __STACK_SIZE                         
 00000000  __TI_ATRegion0_region_sz             
@@ -360,28 +365,28 @@ address   name
 00000000  __TI_ATRegion2_region_sz             
 00000000  __TI_ATRegion2_src_addr              
 00000000  __TI_ATRegion2_trg_addr              
-0000235c  __TI_CINIT_Base                      
-0000236c  __TI_CINIT_Limit                     
-0000236c  __TI_CINIT_Warm                      
-00002348  __TI_Handler_Table_Base              
-00002354  __TI_Handler_Table_Limit             
-00001925  __TI_auto_init_nobinit_nopinit       
-000014d5  __TI_decompress_lzss                 
-00001c0f  __TI_decompress_none                 
+000022e4  __TI_CINIT_Base                      
+000022f4  __TI_CINIT_Limit                     
+000022f4  __TI_CINIT_Warm                      
+000022d0  __TI_Handler_Table_Base              
+000022dc  __TI_Handler_Table_Limit             
+000018c9  __TI_auto_init_nobinit_nopinit       
+00001425  __TI_decompress_lzss                 
+00001b83  __TI_decompress_none                 
 ffffffff  __TI_pprof_out_hndl                  
 ffffffff  __TI_prof_data_size                  
 ffffffff  __TI_prof_data_start                 
 00000000  __TI_static_base__                   
-00001bd3  __TI_zero_init_nomemset              
-0000131f  __aeabi_idiv0                        
-00001c9d  __aeabi_memcpy                       
-00001c9d  __aeabi_memcpy4                      
-00001c9d  __aeabi_memcpy8                      
-00001c71  __aeabi_memset                       
-00001c71  __aeabi_memset4                      
-00001c71  __aeabi_memset8                      
-00001831  __aeabi_uidiv                        
-00001831  __aeabi_uidivmod                     
+00001b47  __TI_zero_init_nomemset              
+00001517  __aeabi_idiv0                        
+00001c11  __aeabi_memcpy                       
+00001c11  __aeabi_memcpy4                      
+00001c11  __aeabi_memcpy8                      
+00001be5  __aeabi_memset                       
+00001be5  __aeabi_memset4                      
+00001be5  __aeabi_memset8                      
+00001795  __aeabi_uidiv                        
+00001795  __aeabi_uidivmod                     
 ffffffff  __binit__                            
 UNDEFED   __mpu_init                           
 20207e00  __stack                              
@@ -389,17 +394,17 @@ UNDEFED   __mpu_init
 20200000  __start___llvm_prf_cnts              
 20200000  __stop___llvm_prf_bits               
 20200000  __stop___llvm_prf_cnts               
-00001a89  _c_int00_noargs                      
+00001a1d  _c_int00_noargs                      
 UNDEFED   _system_post_cinit                   
-00001cb3  _system_pre_init                     
-00001ca5  abort                                
+00001c2b  _system_pre_init                     
+00001c19  abort                                
 ffffffff  binit                                
 20200000  gTIMER_0Backup                       
 00000000  interruptVectors                     
-2020025c  key_User                             
-00000c65  main                                 
-00001285  memcpy                               
-00001631  memset                               
+20200258  key_User                             
+00000fe5  main                                 
+00001141  memcpy                               
+0000158d  memset                               
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -420,113 +425,121 @@ address   name
 00000200  __STACK_SIZE                         
 00000639  SYSCFG_DL_SYSCTL_SYSPLL_init         
 000008e1  OLED_Clear                           
-00000c65  main                                 
-00000d8d  DL_Timer_initTimerMode               
-00000f79  DL_SYSCTL_configSYSPLL               
-00001055  OLED_ShowHexNum                      
-00001123  ADC0_IRQHandler                      
-00001123  ADC1_IRQHandler                      
-00001123  AES_IRQHandler                       
-00001123  CANFD0_IRQHandler                    
-00001123  DAC0_IRQHandler                      
-00001123  DMA_IRQHandler                       
-00001123  Default_Handler                      
-00001123  GROUP0_IRQHandler                    
-00001123  GROUP1_IRQHandler                    
-00001123  HardFault_Handler                    
-00001123  I2C0_IRQHandler                      
-00001123  I2C1_IRQHandler                      
-00001123  NMI_Handler                          
-00001123  PendSV_Handler                       
-00001123  RTC_IRQHandler                       
-00001123  SPI0_IRQHandler                      
-00001123  SPI1_IRQHandler                      
-00001123  SVC_Handler                          
-00001123  SysTick_Handler                      
-00001123  TIMA1_IRQHandler                     
-00001123  TIMG0_IRQHandler                     
-00001123  TIMG12_IRQHandler                    
-00001123  TIMG6_IRQHandler                     
-00001123  TIMG7_IRQHandler                     
-00001123  TIMG8_IRQHandler                     
-00001125  Key_Tick                             
+00000c65  DL_Timer_initTimerMode               
+00000e51  DL_SYSCTL_configSYSPLL               
+00000f2d  Key_Tick                             
+00000fe3  ADC0_IRQHandler                      
+00000fe3  ADC1_IRQHandler                      
+00000fe3  AES_IRQHandler                       
+00000fe3  CANFD0_IRQHandler                    
+00000fe3  DAC0_IRQHandler                      
+00000fe3  DMA_IRQHandler                       
+00000fe3  Default_Handler                      
+00000fe3  GROUP0_IRQHandler                    
+00000fe3  GROUP1_IRQHandler                    
+00000fe3  HardFault_Handler                    
+00000fe3  I2C0_IRQHandler                      
+00000fe3  I2C1_IRQHandler                      
+00000fe3  NMI_Handler                          
+00000fe3  PendSV_Handler                       
+00000fe3  RTC_IRQHandler                       
+00000fe3  SPI0_IRQHandler                      
+00000fe3  SPI1_IRQHandler                      
+00000fe3  SVC_Handler                          
+00000fe3  SysTick_Handler                      
+00000fe3  TIMA1_IRQHandler                     
+00000fe3  TIMG0_IRQHandler                     
+00000fe3  TIMG12_IRQHandler                    
+00000fe3  TIMG6_IRQHandler                     
+00000fe3  TIMG7_IRQHandler                     
+00000fe3  TIMG8_IRQHandler                     
+00000fe5  main                                 
+00001099  SYSCFG_DL_SYSCTL_init                
+00001141  memcpy                               
 000011db  Key_Event_Handler                    
-000011dd  SYSCFG_DL_SYSCTL_init                
-00001285  memcpy                               
-0000131f  __aeabi_idiv0                        
-00001321  SYSCFG_DL_UART_Blue_init             
-000013b9  Serial_IRQHandler                    
-00001451  SYSCFG_DL_GPIO_init                  
-000014d5  __TI_decompress_lzss                 
-00001551  DO_Device_Tick                       
-000015c5  Blue_Receive_RawData                 
-00001631  memset                               
-00001695  FIFO_Init                            
-000016e1  DL_UART_init                         
-00001729  DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK
-0000176d  Serial_Stream_Init                   
-000017b1  SYSCFG_DL_initPower                  
-000017f1  Serial_Init                          
-00001831  __aeabi_uidiv                        
-00001831  __aeabi_uidivmod                     
-00001871  Delay_us                             
-000018ad  OLED_Init                            
-000018e9  TIMA0_IRQHandler                     
-00001925  __TI_auto_init_nobinit_nopinit       
-00001961  Blue_Init                            
-00001999  SYSCFG_DL_TIMER_0_init               
-000019d1  OLED_ShowString                      
-00001a07  FIFO_Exit                            
-00001a35  SoftTimer_Trigger                    
-00001a5f  FIFO_Enter                           
-00001a89  _c_int00_noargs                      
-00001ab1  SYSCFG_DL_init                       
-00001ad5  SoftTimer_Update                     
-00001af9  Key_Init                             
-00001b19  DL_SYSCTL_configFCC                  
-00001b35  DL_Timer_setClockConfig              
-00001b51  Key_Trigger_Event                    
-00001b6d  SoftTimer_Init                       
-00001b89  DO_Device_ON                         
-00001ba5  Serial_Receive_IT                    
-00001bbd  Serial_Stream_ReadByte               
-00001bd3  __TI_zero_init_nomemset              
-00001bfd  DL_UART_setClockConfig               
-00001c0f  __TI_decompress_none                 
-00001c21  SoftTimer_Start                      
-00001c31  UART0_IRQHandler                     
-00001c41  UART1_IRQHandler                     
-00001c51  UART2_IRQHandler                     
-00001c61  UART3_IRQHandler                     
-00001c71  __aeabi_memset                       
-00001c71  __aeabi_memset4                      
-00001c71  __aeabi_memset8                      
-00001c7f  DL_Common_delayCycles                
-00001c89  Serial_SetRxCallback                 
-00001c93  Key_SetEventCallback                 
-00001c9d  __aeabi_memcpy                       
-00001c9d  __aeabi_memcpy4                      
-00001c9d  __aeabi_memcpy8                      
-00001ca5  abort                                
-00001caa  C$$EXIT                              
-00001cab  HOSTexit                             
-00001caf  Reset_Handler                        
-00001cb3  _system_pre_init                     
-00001cb8  OLED_F8x16                           
-00002348  __TI_Handler_Table_Base              
-00002354  __TI_Handler_Table_Limit             
-0000235c  __TI_CINIT_Base                      
-0000236c  __TI_CINIT_Limit                     
-0000236c  __TI_CINIT_Warm                      
+000011dd  SYSCFG_DL_UART_Blue_init             
+00001275  Serial_IRQHandler                    
+0000130d  SYSCFG_DL_UART_K230_init             
+0000139d  SYSCFG_DL_GPIO_init                  
+00001425  __TI_decompress_lzss                 
+000014a1  Serial_Packet_Loop                   
+00001517  __aeabi_idiv0                        
+00001519  DO_Device_Tick                       
+0000158d  memset                               
+000015f1  FIFO_Init                            
+0000163d  DL_UART_init                         
+00001685  SYSCFG_DL_initPower                  
+000016cd  DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK
+00001711  Serial_Stream_Init                   
+00001755  Serial_Init                          
+00001795  __aeabi_uidiv                        
+00001795  __aeabi_uidivmod                     
+000017d5  Serial_Packet_Read                   
+00001813  Delay_us                             
+00001851  OLED_Init                            
+0000188d  TIMA0_IRQHandler                     
+000018c9  __TI_auto_init_nobinit_nopinit       
+00001905  SYSCFG_DL_TIMER_0_init               
+0000193d  OLED_ShowString                      
+00001973  FIFO_Exit                            
+000019a1  SoftTimer_Trigger                    
+000019cb  FIFO_Enter                           
+000019f5  SYSCFG_DL_init                       
+00001a1d  _c_int00_noargs                      
+00001a45  SoftTimer_Update                     
+00001a69  Key_Init                             
+00001a89  Serial_Packet_Init                   
+00001aa9  DL_SYSCTL_configFCC                  
+00001ac5  DL_Timer_setClockConfig              
+00001ae1  Key_Trigger_Event                    
+00001afd  SoftTimer_Init                       
+00001b19  Serial_Receive_IT                    
+00001b31  Serial_Stream_ReadByte               
+00001b47  __TI_zero_init_nomemset              
+00001b71  DL_UART_setClockConfig               
+00001b83  __TI_decompress_none                 
+00001b95  SoftTimer_Start                      
+00001ba5  UART0_IRQHandler                     
+00001bb5  UART1_IRQHandler                     
+00001bc5  UART2_IRQHandler                     
+00001bd5  UART3_IRQHandler                     
+00001be5  __aeabi_memset                       
+00001be5  __aeabi_memset4                      
+00001be5  __aeabi_memset8                      
+00001bf3  DL_Common_delayCycles                
+00001bfd  Serial_SetRxCallback                 
+00001c07  Key_SetEventCallback                 
+00001c11  __aeabi_memcpy                       
+00001c11  __aeabi_memcpy4                      
+00001c11  __aeabi_memcpy8                      
+00001c19  abort                                
+00001c1e  C$$EXIT                              
+00001c1f  HOSTexit                             
+00001c23  Reset_Handler                        
+00001c27  Serial_Packet_GetReadyFlag           
+00001c2b  _system_pre_init                     
+00001c30  OLED_F8x16                           
+000022d0  __TI_Handler_Table_Base              
+000022dc  __TI_Handler_Table_Limit             
+000022e4  __TI_CINIT_Base                      
+000022f4  __TI_CINIT_Limit                     
+000022f4  __TI_CINIT_Warm                      
 20200000  __start___llvm_prf_bits              
 20200000  __start___llvm_prf_cnts              
 20200000  __stop___llvm_prf_bits               
 20200000  __stop___llvm_prf_cnts               
 20200000  gTIMER_0Backup                       
-20200218  Blue_Data                            
-2020025c  key_User                             
-20200280  LED_User                             
-202002a8  Timer                                
+202000bc  Serial_Test                          
+20200158  Test_FIFO_Buff                       
+20200218  Test_Packet_Buff                     
+20200238  Test_User_Buff                       
+20200258  key_User                             
+2020027c  LED_User                             
+2020028c  Serial_Packet_Test                   
+2020029c  FIFO_Test                            
+202002a8  Serial_Stream_Test                   
+202002b4  Timer                                
+202002c4  Serial_Stream_Confg_Test             
 20207e00  __stack                              
 20208000  __STACK_END                          
 ffffffff  __TI_pprof_out_hndl                  
@@ -537,4 +550,4 @@ ffffffff  binit
 UNDEFED   __mpu_init                           
 UNDEFED   _system_post_cinit                   
 
-[130 symbols]
+[138 symbols]

@@ -37,7 +37,9 @@
 #include "OLED.h"
 #include "math.h"
 #include "SoftTimer.h"
-#include "Blue.h"
+#include "FIFO.h"
+#include "Serial_Stream.h"
+#include "Serial_Packet.h"
 
 Key_t key_User;
 DO_Device_t LED_User;
@@ -46,6 +48,21 @@ SoftTimer_t Timer;
 uint8_t Blue_Data[33];
 volatile uint8_t Blue_RxFlag = 0;
 volatile uint16_t Blue_RxLen = 0;
+Serial_t Serial_Test;
+FIFO_t FIFO_Test;
+Serial_Stream_t Serial_Stream_Test;
+uint8_t Test_FIFO_Buff[128];
+uint16_t Test_Data_Len = 0;
+uint8_t Test_Packet_Buff[32];
+uint8_t Test_User_Buff[32];
+Serial_Stream_Confg_t Serial_Stream_Confg_Test = {
+    .Serial = &Serial_Test,
+    .FIFO = &FIFO_Test,
+    .FIFO_Buff = Test_FIFO_Buff,
+    .Serial_Num = Serial_0,
+    .FIFO_Size = sizeof(Test_FIFO_Buff),
+};
+Serial_Packet_t Serial_Packet_Test;
 
 
 void Key_Event_Handler(Key_t *Key, Key_Event_e Event){
@@ -71,22 +88,19 @@ int main(void)
     Key_SetEventCallback(&key_User, Key_Event_Handler);
     NVIC_EnableIRQ(TIMER_0_INST_INT_IRQN);
     OLED_ShowString(1, 1, "Hello World!");
-    Blue_Init();
+    Serial_Stream_Init(&Serial_Stream_Test, &Serial_Stream_Confg_Test);
+    Serial_Packet_Init(&Serial_Packet_Test, &Serial_Stream_Test, Test_Packet_Buff, sizeof(Test_Packet_Buff));
     SoftTimer_Init(&Timer, SOFTTIMER_MODE_PERIODIC, 100);
     SoftTimer_Start(&Timer);
 
     while (1) {
         Key_Trigger_Event(&key_User);
-        
+        Serial_Packet_Loop(&Serial_Packet_Test);
+        if(Serial_Packet_GetReadyFlag(&Serial_Packet_Test)){
+            Serial_Packet_Read(&Serial_Packet_Test, Test_User_Buff, sizeof(Test_User_Buff));
+            OLED_ShowString(2, 1, (char *)Test_User_Buff);
+        }
         if(SoftTimer_Trigger(&Timer)){
-            uint16_t rxLen = Blue_Receive_RawData(Blue_Data, sizeof(Blue_Data));
-            if(rxLen > 0){
-                DO_Device_ON(&LED_User);
-                uint16_t j;
-                for(j = 0; j < rxLen; j++){
-                    OLED_ShowHexNum(2, 1 + j * 3, Blue_Data[j], 2);
-                }
-            }
         }
     }
 }

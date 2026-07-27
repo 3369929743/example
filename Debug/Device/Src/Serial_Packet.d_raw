@@ -1,5 +1,8 @@
-BSP/Src/Trace_BSP.o: ..\BSP\Src\Trace_BSP.c \
-  D:\ti-PROJECT_CCS\example\BSP\Inc\Trace_BSP.h \
+Device/Src/Serial_Packet.o: ..\Device\Src\Serial_Packet.c \
+  D:\ti-PROJECT_CCS\example\Device\Inc\Serial_Packet.h \
+  D:\ti-PROJECT_CCS\example\Device\Inc\Serial_Stream.h \
+  D:\ti-PROJECT_CCS\example\Utils\Inc\FIFO.h \
+  D:\ti-PROJECT_CCS\example\BSP\Inc\Serial.h \
   D:\ti-PROJECT_CCS\example\Debug\ti_msp_dl_config.h \
   C:\ti\mspm0_sdk_2_10_00_04\source\ti\devices\msp\msp.h \
   C:\ti\mspm0_sdk_2_10_00_04\source\ti\devices\DeviceFamily.h \
@@ -83,7 +86,10 @@ BSP/Src/Trace_BSP.o: ..\BSP\Src\Trace_BSP.c \
   C:\ti\mspm0_sdk_2_10_00_04\source\ti\driverlib\dl_wwdt.h \
   C:\ti\mspm0_sdk_2_10_00_04\source\ti\driverlib\m0p\dl_interrupt.h \
   C:\ti\mspm0_sdk_2_10_00_04\source\ti\driverlib\m0p\dl_systick.h
-D:\ti-PROJECT_CCS\example\BSP\Inc\Trace_BSP.h:
+D:\ti-PROJECT_CCS\example\Device\Inc\Serial_Packet.h:
+D:\ti-PROJECT_CCS\example\Device\Inc\Serial_Stream.h:
+D:\ti-PROJECT_CCS\example\Utils\Inc\FIFO.h:
+D:\ti-PROJECT_CCS\example\BSP\Inc\Serial.h:
 D:\ti-PROJECT_CCS\example\Debug\ti_msp_dl_config.h:
 C:\ti\mspm0_sdk_2_10_00_04\source\ti\devices\msp\msp.h:
 C:\ti\mspm0_sdk_2_10_00_04\source\ti\devices\DeviceFamily.h:
